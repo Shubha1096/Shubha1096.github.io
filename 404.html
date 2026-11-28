@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found | Shubham Khandelwal</title>
+<script>
+// Old links used /portfolio/... (before the site moved to the root).
+// Send them to the same place under the new address, keeping ?src= and #case-study.
+(function () {
+  var m = location.pathname.match(/^\/portfolio(\/.*)?$/i);
+  if (!m) return;
+  var rest = (m[1] || '/').replace(/^\/(index\.html)?$/, '/product/');
+  location.replace(rest + location.search + location.hash);
+})();
+</script>
+<style>
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#111418;max-width:640px;margin:15vh auto;padding:0 24px}
+a{color:#1f4fd1}
+</style>
+</head>
+<body>
+<h1>Page not found</h1>
+<p>Try the <a href="/product/">Product</a>, <a href="/devops/">DevOps</a> or <a href="/ba/">BA</a> portfolio.</p>
+</body>
+</html>
