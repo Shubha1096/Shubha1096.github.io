@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shubham Khandelwal | DevOps &amp; Platform Engineering</title>
-<meta name="description" content="Shubham Khandelwal's DevOps &amp; Platform Engineering portfolio is coming soon. See the Product portfolio in the meantime.">
+<meta name="description" content="Shubham Khandelwal: CI/CD platform owner for 100+ fintech developers. Projects in Jenkins and CloudBees CI, shift-left pipelines, AWS architecture and AI for platform teams.">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Shubham Khandelwal | DevOps &amp; Platform Engineering">
+<meta property="og:description" content="CI/CD platform owner for 100+ developers. Jenkins, shift-left, AWS and AI for platform teams.">
 <meta property="og:url" content="https://shubha1096.github.io/devops/">
-<meta name="robots" content="noindex">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex"><!-- remove once the placeholders are filled in -->
 <!-- PostHog analytics (EU cloud). Visit with ?notrack=1 once to exclude your own browser; ?notrack=0 to undo. -->
 <script>
 !function(w,d){
@@ -41,45 +44,601 @@ posthog.init('phc_yf4DiJy5rj4stK4SwN36p5tfyYPc7DRcouR4Gb8M8YZH',{
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#111418;--muted:#525a66;--line:#e4e7ec;--accent:#1f4fd1;--accent-ink:#173da6;--tint:#eef2fd}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font:17px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
-a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px;width:100%}
-nav{border-bottom:1px solid var(--line)} nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
-.logo{font-weight:600;color:var(--ink)} .roles{display:flex;gap:18px;font-size:15px} .roles a{color:var(--muted)} .roles a.on{color:var(--ink);font-weight:600}
-main{flex:1;display:flex;align-items:center} main .wrap{padding-top:72px;padding-bottom:72px}
-.tag{display:inline-block;background:var(--tint);color:var(--accent-ink);font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;margin-bottom:20px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.15;letter-spacing:-.02em;max-width:18ch;margin-bottom:16px}
-p.lead{color:var(--muted);max-width:56ch;margin-bottom:32px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:11px 20px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:500}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff} .btn:hover{text-decoration:none;border-color:var(--accent)}
-.avatar{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;background:var(--tint);border:1px solid var(--line);margin-bottom:24px}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:20px 0}
+/* VOICE: calm, editorial, evidence first. IDEA: a product spec you can skim.
+   PICTURE: one visual per case study, drawn from the work itself.
+   COLOUR: white page, near-black ink, one cobalt accent. TYPE: IBM Plex Sans throughout.
+   LAYOUT: full-width rows, hairlines instead of boxes, max 1120px. */
+:root{
+  --bg:#ffffff;--band:#f6f7f9;--ink:#111418;--muted:#525a66;--soft:#7a828e;
+  --line:#e4e7ec;--accent:#1f4fd1;--accent-ink:#173da6;--tint:#eef2fd;
+  --wrap:1120px;color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:17px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(4vw,20px)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:600}
+p{text-wrap:pretty}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:700;color:var(--ink);font-size:1rem}
+.links{display:flex;gap:24px;align-items:center}
+.links a{color:var(--muted);font-size:.95rem;font-weight:500}
+.links a:hover,.links a.active{color:var(--ink);text-decoration:none}
+.links a.cta-nav{color:#fff;background:var(--ink);padding:8px 16px;border-radius:8px}
+.links a.cta-nav:hover{background:var(--accent)}
+#menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+@media(max-width:820px){
+  #menu{display:block}
+  .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:4px;background:#fff;padding:12px max(4vw,20px) 18px;border-bottom:1px solid var(--line);display:none}
+  .links.open{display:flex}
+  .links a{padding:10px 0;font-size:1.05rem}
+}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:.98rem;border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn:hover{text-decoration:none;border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+
+/* Hero */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(36px,5vw,56px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hello{font-size:1.05rem;color:var(--muted);font-weight:500}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem);font-weight:700;margin:10px 0 18px;line-height:1.08}
+.lead{color:var(--muted);font-size:1.1rem;max-width:58ch}
+.open{display:inline-block;margin-top:18px;font-size:.95rem;color:var(--ink);border-left:3px solid var(--accent);padding-left:12px}
+.now{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.now b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.portrait{margin:0;justify-self:end;width:100%;max-width:340px}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--band)}
+.ph-photo{width:100%;aspect-ratio:4/5;border-radius:16px;background:var(--band);border:1px solid var(--line);display:grid;place-items:center;font-size:clamp(2.4rem,6vw,4rem);font-weight:700;color:var(--soft)}
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .portrait{order:-1;justify-self:start;max-width:132px}
+  .portrait img{border-radius:50%;aspect-ratio:1}
+  .ph-photo{border-radius:50%;aspect-ratio:1;font-size:2.2rem}
+}
+.proofbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proofbar div{padding:20px 20px 20px 0}
+.proofbar div+div{padding-left:20px;border-left:1px solid var(--line)}
+.proofbar b{display:block;font-size:clamp(1.6rem,3vw,2.1rem);font-weight:700;line-height:1.1}
+.proofbar span{color:var(--muted);font-size:.92rem;display:block;margin-top:4px}
+@media(max-width:820px){
+  .proofbar{grid-template-columns:1fr 1fr}
+  .proofbar div{padding:16px 12px 16px 0}
+  .proofbar div+div{padding-left:0;border-left:0}
+  .proofbar div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .proofbar div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+/* Sections */
+section{padding:clamp(56px,8vw,96px) 0}
+section.band{background:var(--band)}
+.sec-head{max-width:68ch;margin-bottom:clamp(28px,4vw,44px)}
+.sec-head p{color:var(--muted);margin-top:10px}
+
+/* Case studies */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line);scroll-margin-top:72px}
+.case:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:860px){.case{grid-template-columns:1fr}.case>.visual{order:2}}
+.kicker{font-size:.88rem;color:var(--soft);font-weight:500}
+.kicker .tag{color:var(--accent-ink);font-weight:600}
+.kicker .wip{color:#a05a00;font-weight:600}
+.case h3{font-size:clamp(1.35rem,2.4vw,1.65rem);margin:6px 0 16px}
+.tldr{display:grid;gap:12px}
+.tldr div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.tldr dt{font-size:.82rem;font-weight:600;color:var(--soft);padding-top:3px}
+.tldr dd{color:var(--ink)}
+@media(max-width:480px){.tldr div{grid-template-columns:1fr;gap:2px}}
+.actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:20px}
+.case details{width:100%}
+.case summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--accent)}
+.case summary::-webkit-details-marker{display:none}
+.case summary::after{content:"+";font-size:1.2rem;line-height:1}
+.case details[open] summary::after{content:"–"}
+.deck{font-weight:600}
+.deck[href=""],.deck:not([href]){display:none}
+.cs{max-width:66ch;margin-top:8px}
+.cs h4{font-size:1rem;margin-top:18px}
+.cs p,.cs li{color:var(--muted)}
+.cs ul,.cs ol{margin:6px 0 0 20px}
+.cs li{margin-bottom:4px}
+
+/* Case visuals */
+.visual{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px);align-self:start}
+.v-label{font-size:.8rem;font-weight:600;color:var(--soft);margin-bottom:14px}
+.big{font-size:clamp(3rem,7vw,4.6rem);font-weight:700;line-height:1;color:var(--accent-ink)}
+.big-sub{color:var(--muted);margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:22px}
+.facts div{background:var(--band);padding:12px 14px}
+.facts b{display:block;font-size:1.25rem}
+.facts span{font-size:.86rem;color:var(--muted)}
+.flow{display:grid;gap:0}
+.node{background:var(--band);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.93rem}
+.node b{display:block;font-weight:600}
+.node span{color:var(--muted);font-size:.86rem}
+.node.key{border-color:var(--accent);background:var(--tint)}
+.arrow{height:20px;display:grid;place-items:center;color:var(--soft);font-size:.9rem;line-height:1}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.srcs i{font-style:normal;font-size:.8rem;background:var(--band);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--ink)}
+.guard{margin-top:14px;font-size:.88rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px}
+.bars{display:grid;gap:16px}
+.bar-row .lbl{display:flex;justify-content:space-between;gap:12px;font-size:.92rem}
+.bar-row .lbl b{white-space:nowrap}
+.bar{height:12px;background:var(--band);border:1px solid var(--line);border-radius:99px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.funnel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;font-size:.9rem}
+.funnel span{background:var(--band);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.funnel span.key{border-color:var(--accent);background:var(--tint);font-weight:600}
+
+/* Experience */
+.role{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:28px 0;border-top:1px solid var(--line)}
+.role:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:760px){.role{grid-template-columns:1fr;gap:6px}}
+.when{font-size:.92rem;color:var(--muted)}
+.when b{display:block;color:var(--ink);font-weight:600}
+.role h3{font-size:1.2rem}
+.role ul{margin:12px 0 0 20px;color:var(--muted)}
+.role li{margin-bottom:8px}
+.proof{font-size:.9rem;color:var(--muted);margin-top:10px}
+.proof b{color:var(--ink)}
+
+/* Story */
+.why{font-size:clamp(1.1rem,1.8vw,1.25rem);max-width:68ch;color:var(--ink)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:36px;border-top:2px solid var(--ink)}
+.steps li{padding:16px 16px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.steps li.current::before{background:var(--accent);border-color:var(--accent)}
+.steps .yr{font-size:.82rem;font-weight:600;color:var(--soft)}
+.steps b{display:block;margin:4px 0 4px;font-size:1rem}
+.steps span{display:block;color:var(--muted);font-size:.9rem;line-height:1.45}
+@media(max-width:900px){
+  .steps{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);margin-left:6px}
+  .steps li{padding:0 0 22px 22px}
+  .steps li::before{top:4px;left:-7px}
+}
+.thumb{display:block;margin-top:12px;max-width:220px;color:var(--muted)}
+.thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.thumb small{display:block;font-size:.78rem;margin-top:4px}
+.thumb:hover{text-decoration:none}.thumb:hover img{border-color:var(--accent)}
+.story-photo{margin-top:44px}
+.story-photo img{display:block;width:100%;height:auto;border-radius:14px}
+.story-photo figcaption{font-size:.9rem;color:var(--muted);margin-top:10px;max-width:80ch}
+
+/* About */
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about h3{font-size:1.05rem;margin-bottom:10px}
+.about p,.about li{color:var(--muted);font-size:.96rem}
+.about ul{list-style:none;display:grid;gap:8px}
+.about li b{color:var(--ink);font-weight:600}
+
+/* Contact */
+.contact h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.contact p{color:var(--muted);margin-top:12px;max-width:60ch}
+.contact .cta{margin-top:24px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:.88rem}
+
+/* Placeholders: text still to be filled in */
+.ph{background:#fff7e6;border:1px dashed #e0a840;border-radius:4px;padding:0 4px;color:#7a4a00!important}
+.node .ph,.srcs i.ph{display:inline-block;margin-top:2px}
+.big{font-size:clamp(2.6rem,6vw,3.8rem)}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="logo" href="../product/">Shubham Khandelwal</a>
-  <div class="roles"><a href="../product/">Product</a><a href="../devops/" class="on">DevOps</a><a href="../ba/">BA</a></div>
-</div></nav>
-<main><div class="wrap">
-  <img class="avatar" src="../images/avatar.jpg" alt="Shubham Khandelwal" width="120" height="120" onerror="this.remove()">
-  <span class="tag">Coming soon</span>
-  <h1>DevOps &amp; Platform Engineering portfolio</h1>
-  <p class="lead">This page is being put together. In the meantime, my Product portfolio covers the same work: case studies, experience and résumé.</p>
-  <div class="cta">
-    <a class="btn primary" href="../product/">See the Product portfolio</a>
-    <a class="btn" href="../resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-    <a class="btn" href="mailto:khandelwalshubham1996@gmail.com">Email me</a>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#home">Shubham Khandelwal</a>
+    <div class="links" id="links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="../product/">Product portfolio</a>
+      <a href="../resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a class="cta-nav" href="#contact">Contact</a>
+    </div>
+    <button id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
-</div></main>
-<footer><div class="wrap">© <span id="yr">2026</span> Shubham Khandelwal</div></footer>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="hello">Hi, I'm Shubham Khandelwal</p>
+        <h1>I run CI/CD platforms that developers can rely on.</h1>
+        <p class="lead">I own the CI/CD and DevOps tooling used by 100+ fintech developers: Jenkins and CloudBees pipelines, 8+ tools and 50+ microservice deployments on AWS. Before that, I spent 6+ years in Tokyo delivering Japan Airlines' e-commerce platform.</p>
+        <p class="open">Open to Platform, DevOps and Technical Product roles</p>
+        <p class="now"><b>Now:</b> Platform Owner, CI/CD &amp; DevOps Tooling · Xoriant, Pune &nbsp;·&nbsp; <b>Certified:</b> AWS Solutions Architect – Associate · Terraform Associate</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="../resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+          <a class="btn" href="https://www.linkedin.com/in/srk10/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <div class="ph-photo" aria-hidden="true">SK</div>
+        <img src="../images/profile.jpg" alt="Shubham Khandelwal" width="560" height="700" onload="this.previousElementSibling.remove()" onerror="this.remove()">
+      </figure>
+    </div>
+
+    <div class="proofbar">
+      <div><b>100+</b><span>developers on the CI/CD platform I own</span></div>
+      <div><b>30+</b><span>pipelines moved to CloudBees CI in 2 months</span></div>
+      <div><b>~70%</b><span>fewer weekly tool outages</span></div>
+      <div><b>50+</b><span>microservice deployments on AWS</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <p>CI/CD, cloud architecture and AI for platform teams. Each has a 30-second summary; open it for the details. Architectures from client work are redrawn and simplified, with no confidential details.</p>
+    </div>
+
+    <!-- 1. AIRLINE E-COMMERCE -->
+    <article class="case" id="airline-ecommerce">
+      <div class="visual" aria-label="Airline e-commerce CI/CD and deployment flow">
+        <div class="v-label">CI/CD and deployment on AWS (simplified)</div>
+        <div class="flow">
+          <div class="node"><b>Code repository</b><span class="ph">[tool, e.g. GitHub / Bitbucket]</span></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>Build &amp; test</b><span class="ph">[tool, e.g. Jenkins / CodeBuild]</span></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>Artifact &amp; image registry</b><span class="ph">[tool, e.g. ECR / S3 / Nexus]</span></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>Deploy: dev → staging → production</b><span class="ph">[deploy tool and AWS target, e.g. EKS / ECS / EC2]</span></div>
+          <div class="arrow">↓</div>
+          <div class="node key"><b>40+ microservices serving web and mobile booking</b><span class="ph">[monitoring, e.g. CloudWatch]</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker"><span class="tag">Shipped · real users</span> · CI/CD · AWS · Japan Airlines</p>
+        <h3>Airline e-commerce: CI/CD and deployment on AWS</h3>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>Japan Airlines' domestic booking web and mobile apps ran on 40+ microservices that had to ship reliably, release after release.</dd></div>
+          <div><dt>My role</dt><dd class="ph">[Your role in the pipeline and deployment design]</dd></div>
+          <div><dt>Outcome</dt><dd><b>12 production releases, all on schedule</b>, across 35+ sprints. <span class="ph">[Add a deployment metric, e.g. release time]</span></dd></div>
+        </dl>
+        <div class="actions">
+          <details>
+            <summary>Read the full case study</summary>
+            <div class="cs">
+              <h4>Architecture</h4>
+              <p class="ph">[Placeholder: describe the main AWS services and how the pieces connect.]</p>
+              <h4>Release strategy</h4>
+              <p class="ph">[Placeholder: environments, approvals, blue-green / rolling releases and rollback.]</p>
+              <h4>What I learned</h4>
+              <p class="ph">[Placeholder]</p>
+            </div>
+          </details>
+          <!-- Paste the diagram or deck link between the quotes in href="" -->
+          <a class="deck" href="" target="_blank" rel="noopener">View the architecture ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. SHIFT LEFT -->
+    <article class="case" id="shift-left">
+      <div class="visual" aria-label="Checks moved earlier in the pipeline">
+        <div class="v-label">Checks moved earlier in the pipeline</div>
+        <div class="flow">
+          <div class="node"><b>1 · On commit</b><span class="ph">[e.g. linting, unit tests, secrets scan]</span></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>2 · On pull request</b><span class="ph">[e.g. SonarQube quality gate, code coverage]</span></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>3 · On build</b><span class="ph">[e.g. dependency and container image scan]</span></div>
+          <div class="arrow">↓</div>
+          <div class="node key"><b>4 · Gate before deploy</b><span>failing builds never reach an environment</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker"><span class="tag">In production</span> · DevSecOps · CI/CD</p>
+        <h3>Shift-left: quality and security checks in the pipeline</h3>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd class="ph">[What went wrong before: issues found late in QA or production]</dd></div>
+          <div><dt>My role</dt><dd class="ph">[What you designed and rolled out, and for how many teams]</dd></div>
+          <div><dt>Outcome</dt><dd class="ph">[Result, e.g. issues caught at pull request instead of in QA]</dd></div>
+        </dl>
+        <div class="actions">
+          <details>
+            <summary>Read the full case study</summary>
+            <div class="cs">
+              <h4>What moved left</h4>
+              <p class="ph">[Placeholder: each check, the tool and the stage it runs at.]</p>
+              <h4>Rollout</h4>
+              <p class="ph">[Placeholder: shared templates, warn-only first then blocking, how teams adopted it.]</p>
+              <h4>Results</h4>
+              <p class="ph">[Placeholder]</p>
+            </div>
+          </details>
+          <a class="deck" href="" target="_blank" rel="noopener">View the pipeline ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. PLATFORM ASSISTANT -->
+    <article class="case" id="platform-assistant">
+      <div class="visual" aria-label="How the assistant works">
+        <div class="v-label">How it works (from the PRD)</div>
+        <div class="flow">
+          <div class="node"><b>Knowledge sources</b><div class="srcs"><i>Jira</i><i>ServiceNow</i><i>Confluence</i><i>SharePoint</i><i>Vendor docs</i></div></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>Ingest + semantic chunking</b><span>APIs plus OCR; keeps headings and version details with each step</span></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>Vector DB with access metadata</b><span>every chunk traces back to its source and permissions</span></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>Hybrid retrieval + re-ranking</b><span>keyword and semantic search, filtered by permission</span></div>
+          <div class="arrow">↓</div>
+          <div class="node key"><b>Answer with citations</b><span>numbered steps and links to every source</span></div>
+        </div>
+        <p class="guard">Guardrails: never reveals secrets or tokens, answers only from sources the user can access, and says "I don't have a documented answer" instead of guessing.</p>
+      </div>
+      <div>
+        <p class="kicker"><span class="tag">Selected in Xoriant ideathon</span> · AI for platform engineering · RAG</p>
+        <h3>RAG-based Platform Assistant</h3>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>Platform engineers lose an estimated 3–4 hours a week searching Jira, ServiceNow, Confluence and vendor docs; incident investigations take 2–3 hours.</dd></div>
+          <div><dt>My role</dt><dd>Spotted the problem in my own platform team and designed an AI assistant to solve it.</dd></div>
+          <div><dt>Outcome</dt><dd>PRD and architecture complete; <b>selected in the company ideathon</b>.</dd></div>
+        </dl>
+        <div class="actions">
+          <details>
+            <summary>Read the full case study</summary>
+            <div class="cs">
+              <h4>Use cases</h4>
+              <ul>
+                <li><b>Incident resolution:</b> past tickets, runbooks and fixes for the error in front of you</li>
+                <li><b>Upgrades before end of life:</b> prerequisites, compatibility and supported versions from vendor docs</li>
+                <li><b>Vulnerability fixes:</b> vendor advisories and mitigation steps</li>
+              </ul>
+              <h4>Keeping answers reliable</h4>
+              <ul>
+                <li>Recall@5 tested on a set of real incident questions</li>
+                <li>Hybrid keyword and semantic search so exact error codes are found</li>
+                <li>Version and freshness checks at ingestion, with stale documents flagged to their owners</li>
+                <li>Source citations required; a clear fallback when evidence is missing</li>
+              </ul>
+            </div>
+          </details>
+          <a class="deck" href="../docs/platform-assistant-prd.pdf" target="_blank" rel="noopener">Read the full PRD (PDF) ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. 3-TIER ON AWS -->
+    <article class="case" id="three-tier-aws">
+      <div class="visual" aria-label="Three-tier architecture on AWS">
+        <div class="v-label">3-tier architecture on AWS</div>
+        <div class="flow">
+          <div class="node"><b>Users</b><span>Route 53 → Application Load Balancer</span></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>Web tier · public subnets</b><span class="ph">[e.g. EC2 Auto Scaling group / Nginx]</span></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>App tier · private subnets</b><span class="ph">[e.g. EC2 / ECS, internal load balancer]</span></div>
+          <div class="arrow">↓</div>
+          <div class="node key"><b>Data tier · private subnets</b><span class="ph">[e.g. RDS Multi-AZ, ElastiCache]</span></div>
+        </div>
+        <div class="srcs" style="margin-top:16px"><i>VPC</i><i>Multi-AZ</i><i>Security groups</i><i class="ph">[Terraform / CloudFormation]</i></div>
+      </div>
+      <div>
+        <p class="kicker"><span class="wip">Details coming soon</span> · Cloud architecture · AWS · IaC</p>
+        <h3>Highly available 3-tier application on AWS</h3>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd class="ph">[What the app needed: availability, scaling, security]</dd></div>
+          <div><dt>What I built</dt><dd class="ph">[The infrastructure you built and how: Terraform, AWS services]</dd></div>
+          <div><dt>Outcome</dt><dd class="ph">[Result, e.g. survives an availability zone failure, scales under load]</dd></div>
+        </dl>
+        <div class="actions">
+          <details>
+            <summary>Read more</summary>
+            <div class="cs">
+              <h4>Design decisions</h4>
+              <p class="ph">[Placeholder: networking, scaling, security groups, backups.]</p>
+              <h4>Infrastructure as code</h4>
+              <p class="ph">[Placeholder: how it's provisioned and torn down.]</p>
+            </div>
+          </details>
+          <!-- Paste the GitHub repo link between the quotes in href="" -->
+          <a class="deck" href="" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. JENKINS -->
+    <article class="case" id="jenkins-pipeline">
+      <div class="visual" aria-label="Jenkins to CloudBees CI migration at a glance">
+        <div class="v-label">Migration at a glance</div>
+        <div class="big">2 months</div>
+        <div class="big-sub">to move every pipeline from Jenkins OSS to CloudBees CI</div>
+        <div class="facts">
+          <div><b>100+</b><span>developers onboarded</span></div>
+          <div><b>30+</b><span>pipelines migrated</span></div>
+          <div><b>~70%</b><span>fewer weekly tool outages</span></div>
+          <div><b>60%</b><span>faster patch cycles</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker"><span class="tag">In production</span> · CI/CD · Jenkins · CloudBees CI</p>
+        <h3>Jenkins pipelines: migrating 100+ developers to CloudBees CI</h3>
+        <dl class="tldr">
+          <div><dt>Problem</dt><dd>5+ fintech teams had to move from self-managed Jenkins OSS to CloudBees CI without stopping their releases.</dd></div>
+          <div><dt>My role</dt><dd>Drove the migration: gathered requirements, designed the onboarding model and phased the rollout team by team.</dd></div>
+          <div><dt>Outcome</dt><dd><b>All 30+ pipelines moved in 2 months</b>; weekly tool outages down ~70%.</dd></div>
+        </dl>
+        <div class="actions">
+          <details>
+            <summary>Read the full case study</summary>
+            <div class="cs">
+              <h4>Rollout</h4>
+              <p>Moved teams one at a time instead of all at once, so each team had support during its switch and problems were fixed before the next team moved.</p>
+              <h4>Reliability</h4>
+              <p>Found the root cause of 200+ incidents and fixed the recurring gaps behind them, cutting weekly tool outages by about 70%.</p>
+              <h4>Automation</h4>
+              <p>Automated upgrades and patching across 8+ tools: patch cycles 60% faster, 3 hours of manual work saved per cycle, and no planned downtime for developers.</p>
+              <h4>Pipeline design</h4>
+              <p class="ph">[Placeholder: Jenkinsfile structure, shared libraries, stages, agents.]</p>
+            </div>
+          </details>
+          <!-- Paste a sample Jenkinsfile / GitHub link between the quotes in href="" -->
+          <a class="deck" href="" target="_blank" rel="noopener">View a sample pipeline ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Skills</h2></div>
+    <div class="about">
+      <div>
+        <h3>CI/CD &amp; DevOps</h3>
+        <p>Jenkins, CloudBees CI, pipeline design, release management, incident root cause analysis, upgrade and patch automation. <span class="ph">[add tools]</span></p>
+        <h3 style="margin-top:20px">Cloud &amp; infrastructure</h3>
+        <p>AWS, Terraform, Docker. <span class="ph">[add tools, e.g. Kubernetes, Ansible]</span></p>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <ul>
+          <li><b>AWS Certified Solutions Architect – Associate</b> · 2023</li>
+          <li><b>HashiCorp Certified: Terraform Associate</b> · 2024</li>
+          <li><b>AI Product Management</b> · HelloPM</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Experience</h3>
+        <ul>
+          <li><b>Platform Owner, CI/CD &amp; DevOps Tooling</b><br>Xoriant, Pune · Dec 2024 – Present</li>
+          <li><b>Senior Business Analyst, Airline</b><br>TCS, Tokyo · Oct 2019 – Nov 2024</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Looking for Platform, DevOps and Technical Product roles. Happy to walk you through any of the work above.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:khandelwalshubham1996@gmail.com">khandelwalshubham1996@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/srk10/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© <span id="yr">2026</span> Shubham Khandelwal · This site uses <a href="https://posthog.com" target="_blank" rel="noopener">PostHog</a> analytics with IP addresses anonymised, to learn which parts are useful.</div></footer>
+
 <script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-(function(){var p=window.posthog;if(p&&p.register)p.register({site_version:'2026-11-editorial',role_page:'devops'});
-var q=new URLSearchParams(location.search);if(q.get('notrack')==='1'&&p.opt_out_capturing)p.opt_out_capturing();if(q.get('notrack')==='0'&&p.opt_in_capturing)p.opt_in_capturing();})();
+{
+  const links=document.getElementById('links'), menu=document.getElementById('menu');
+  menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+
+  // Deep links from the CV (e.g. #zomato) open that case study
+  const openFromHash=()=>{
+    const id=location.hash.slice(1); if(!id) return;
+    const el=document.getElementById(id);
+    if(el&&el.classList.contains('case')){const d=el.querySelector('details');if(d)d.open=true;}
+  };
+  openFromHash(); addEventListener('hashchange',openFromHash);
+
+  // Highlight the section in view
+  const secs=[...document.querySelectorAll('section[id]')];
+  const navLinks=[...links.querySelectorAll('a[href^="#"]')];
+  const onScroll=()=>{
+    let cur=''; secs.forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.id;});
+    navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  };
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+}
+
+// ---- Analytics: named events for the actions that matter ----
+{
+  // Always call the live SDK: window.posthog is a placeholder until the SDK loads, then gets replaced
+  const call=m=>(...a)=>{const p=window.posthog;if(p&&typeof p[m]==='function')p[m](...a);};
+  const ph={capture:call('capture'),register:call('register'),register_once:call('register_once'),opt_out_capturing:call('opt_out_capturing'),opt_in_capturing:call('opt_in_capturing')};
+  const params=new URLSearchParams(location.search);
+
+  // Exclude the owner's own visits: open the site once with ?notrack=1 (undo with ?notrack=0)
+  if(params.get('notrack')==='1') ph.opt_out_capturing();
+  if(params.get('notrack')==='0') ph.opt_in_capturing();
+
+  // Where did the visitor come from? ?src=cv / linkedin / <company> (utm_source also works)
+  const src=params.get('src')||params.get('utm_source');
+  if(src){ ph.register({src}); ph.register_once({first_src:src}); }
+  ph.register({site_version:'2026-11-editorial',role_page:'devops'});
+
+  const where=el=>{const s=el.closest('section[id],header[id],nav,footer');return s?(s.id||s.tagName.toLowerCase()):'page'};
+  const caseOf=el=>{const c=el.closest('.case');return c?c.id:null};
+  const once=new Set();
+  const track=(event,props,key)=>{if(key){if(once.has(key))return;once.add(key);} ph.capture(event,props||{});};
+
+  // Arrived through a deep link from the CV (e.g. #zomato)
+  if(location.hash) track('deep_link_landed',{target:location.hash.slice(1)});
+
+  // Section reach: how far down the page people get
+  const secObs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){const id=e.target.id||'home';track('section_viewed',{section:id},'sec:'+id);}
+  }),{threshold:0,rootMargin:'0px 0px -50% 0px'});
+  document.querySelectorAll('header.hero,section[id]').forEach(s=>secObs.observe(s));
+
+  // Case study seen on screen (at least half visible)
+  const caseObs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting)track('case_study_viewed',{project:e.target.id},'case:'+e.target.id);
+  }),{threshold:.5});
+  document.querySelectorAll('.case').forEach(c=>caseObs.observe(c));
+
+  // Case study opened ("Read the full case study")
+  document.querySelectorAll('.case details').forEach(d=>d.addEventListener('toggle',()=>{
+    if(d.open)track('case_study_expanded',{project:caseOf(d)});
+  }));
+
+  // Scroll depth milestones
+  const marks=[25,50,75,100];
+  addEventListener('scroll',()=>{
+    const h=document.documentElement, pct=Math.round((scrollY+innerHeight)/h.scrollHeight*100);
+    marks.forEach(m=>{if(pct>=m)track('scroll_milestone',{percent:m},'scroll:'+m);});
+  },{passive:true});
+
+  // Clicks on links that matter
+  document.addEventListener('click',ev=>{
+    const a=ev.target.closest('a'); if(!a) return;
+    const href=a.getAttribute('href')||'', loc=where(a);
+    if(/\.pdf($|\?)/i.test(href)){
+      const doc=/resume/i.test(href)?'resume':/prd/i.test(href)?'prd':'case_study_pdf';
+      track('document_opened',{doc,project:caseOf(a),location:loc,file:href.split('/').pop()});
+    } else if(a.classList.contains('deck')){
+      track('document_opened',{doc:'deck',project:caseOf(a),location:loc});
+    } else if(href.startsWith('mailto:')){
+      track('contact_clicked',{channel:'email',location:loc});
+    } else if(/linkedin\.com/i.test(href)){
+      track('contact_clicked',{channel:'linkedin',location:loc});
+    } else if(a.classList.contains('thumb')){
+      track('photo_opened',{photo:href.split('/').pop()});
+    } else if(href.startsWith('#')){
+      track(loc==='nav'?'nav_clicked':'cta_clicked',{target:href.slice(1),label:a.textContent.trim().slice(0,60),location:loc});
+    } else if(/^https?:/i.test(href)){
+      const label=/press\.jal|translate\.google/.test(href)?'jal_press_release':/passengerterminaltoday/.test(href)?'press_coverage':a.textContent.trim().slice(0,60);
+      track('proof_link_clicked',{label,host:new URL(href).host,location:loc});
+    }
+  },true);
+}
 </script>
 </body>
 </html>
